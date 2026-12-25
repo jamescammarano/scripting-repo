@@ -1,0 +1,11 @@
+[tool.commitizen]
+name = "cz_gitmoji"
+tag_format = "v$version"
+version_scheme = "semver2"
+version = "0.0.1"
+version_provider = "commitizen"
+update_changelog_on_bump = true
+major_version_zero = false
+changelog_file = "CHANGELOG.md"
+changelog_incremental = false
+bump_message = "bump: version $current_version → $new_version"
