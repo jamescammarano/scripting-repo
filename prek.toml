@@ -1,0 +1,54 @@
+# Configuration file for `prek`, a git hook framework written in Rust.
+# See https://prek.j178.dev for more information.
+#:schema https://www.schemastore.org/prek.json
+default_install_hook_types = [
+    "pre-commit",
+    "pre-merge-commit",
+    "commit-msg",
+    "pre-push",
+    "post-checkout",
+    "post-merge",
+    "post-rewrite",
+]
+
+default_stages = ["pre-commit"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "trailing-whitespace", stage_fixed = true },
+    { id = "end-of-file-fixer", stage_fixed = true },
+    { id = "check-added-large-files" },
+    { id = "check-executables-have-shebangs" },
+    { id = "check-shebang-scripts-are-executable" },
+    # { id = "check-signed-commit", stages = ["commit-msg"] },
+    { id = "check-symlinks" },
+    { id = "destroyed-symlinks" },
+    { id = "mixed-line-ending", args = ["--fix=lf"], stage_fixed = true },
+    { id = "normalize-indentation", args = ["--tab-size=4", "--indent=spaces"], stage_fixed = true },
+    { id = "requirements-txt-fixer" },
+    { id = "pretty-format-json", args = ["--autofix", "--no-ensure-ascii"], stage_fixed = true },
+    { id = "check-case-conflict" },
+    { id = "check-merge-conflict" },
+    { id = "check-yaml" },
+    { id = "detect-private-key" },
+    { id = "fix-byte-order-marker" },
+]
+
+[[repos]]
+repo = "https://github.com/commitizen-tools/commitizen"
+rev = "v4.21.1"  # Run `pre-commit autoupdate` after creating to grab the latest tag
+hooks= [
+       { id = "commitizen", stages = ["commit-msg"], additional_dependencies = ["cz-conventional-gitmoji"]
+ },
+    { id = "commitizen-branch", stages = ["pre-push"], additional_dependencies = ["cz-conventional-gitmoji"]
+},
+]
+
+[[repos]]
+repo = "https://github.com/astral-sh/uv-pre-commit"
+rev = "0.14.0"
+hooks = [
+    { id = "uv-lock" },
+    { id = "uv-sync", args = ["--locked", "--all-packages"], stages = ["post-checkout", "post-merge", "post-rewrite"] },
+]

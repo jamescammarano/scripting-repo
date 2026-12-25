@@ -1,0 +1,24 @@
+[project]
+name = "scripting-repo"
+version = "0.1.0"
+description = "Monorepo for all of my single file scripts."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+scripting-repo = "scripting_repo:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "commitizen",
+    "cz-conventional-gitmoji>=0.7.0",
+    "prek>=0.6.2",
+]
+
+[tool.uv.sources]
+commitizen = { git = "https://github.com/commitizen-tools/commitizen.git" }
